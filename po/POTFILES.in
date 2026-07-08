@@ -1,0 +1,8 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/org.aitonc.gnome4themeselector.desktop.in
+data/org.aitonc.gnome4themeselector.metainfo.xml.in
+data/org.aitonc.gnome4themeselector.gschema.xml
+src/main.c
+src/gnome4themeselector-window.c
+src/gnome4themeselector-window.ui

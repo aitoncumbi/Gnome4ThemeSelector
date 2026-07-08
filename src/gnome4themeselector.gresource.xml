@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/aitonc/gnome4themeselector">
+    <file preprocess="xml-stripblanks">gnome4themeselector-window.ui</file>
+    <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
+  </gresource>
+</gresources>

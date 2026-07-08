@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Gnome4ThemeSelector
+Exec=gnome4themeselector
+Icon=org.aitonc.gnome4themeselector
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true

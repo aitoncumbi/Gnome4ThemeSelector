@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="Gnome4themeselectorWindow" parent="AdwApplicationWindow">
+    <property name="title" translatable="yes">Theme Customizer</property>
+    <property name="default-width">960</property>
+    <property name="default-height">580</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <child type="end">
+              <object class="GtkButton" id="apply_button">
+                <property name="label" translatable="yes">Apply</property>
+                <property name="sensitive">False</property>
+                <style>
+                  <class name="suggested-action"/>
+                </style>
+              </object>
+            </child>
+            <child type="end">
+              <object class="GtkMenuButton">
+                <property name="primary">True</property>
+                <property name="icon-name">open-menu-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Main Menu</property>
+                <property name="menu-model">primary_menu</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="GtkPaned">
+            <property name="orientation">horizontal</property>
+            <property name="position">300</property>
+            <property name="vexpand">True</property>
+            <property name="wide-handle">False</property>
+            <property name="shrink-start-child">False</property>
+            <property name="shrink-end-child">False</property>
+
+            <!-- ── Left: compact preset grid ───────────────────────────── -->
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="width-request">200</property>
+                <!-- Header row -->
+                <child>
+                  <object class="GtkBox">
+                    <property name="orientation">horizontal</property>
+                    <property name="margin-top">13</property>
+                    <property name="margin-start">14</property>
+                    <property name="margin-end">14</property>
+                    <property name="margin-bottom">9</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Presets</property>
+                        <property name="hexpand">True</property>
+                        <property name="xalign">0</property>
+                        <style>
+                          <class name="caption-heading"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="themes_count_label">
+                        <property name="label"></property>
+                        <style>
+                          <class name="caption"/>
+                          <class name="dim-label"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkSeparator">
+                    <property name="orientation">horizontal</property>
+                  </object>
+                </child>
+                <!-- Scrollable grid -->
+                <child>
+                  <object class="GtkScrolledWindow">
+                    <property name="vexpand">True</property>
+                    <property name="hscrollbar-policy">never</property>
+                    <child>
+                      <object class="GtkFlowBox" id="theme_grid">
+                        <property name="margin-top">10</property>
+                        <property name="margin-bottom">10</property>
+                        <property name="margin-start">10</property>
+                        <property name="margin-end">10</property>
+                        <property name="column-spacing">8</property>
+                        <property name="row-spacing">8</property>
+                        <property name="min-children-per-line">2</property>
+                        <property name="max-children-per-line">2</property>
+                        <property name="selection-mode">single</property>
+                        <property name="homogeneous">True</property>
+                        <property name="activate-on-single-click">True</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <!-- ── Right: detail panel ─────────────────────────────────── -->
+            <child>
+              <object class="GtkScrolledWindow">
+                <property name="hscrollbar-policy">never</property>
+                <property name="hexpand">True</property>
+                <property name="vexpand">True</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="margin-top">18</property>
+                    <property name="margin-start">18</property>
+                    <property name="margin-end">18</property>
+                    <property name="margin-bottom">18</property>
+                    <property name="spacing">16</property>
+
+                    <!-- Title row -->
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <property name="valign">center</property>
+                        <child>
+                          <object class="GtkLabel" id="detail_label">
+                            <property name="label" translatable="yes">Select a theme</property>
+                            <property name="hexpand">True</property>
+                            <property name="xalign">0</property>
+                            <style>
+                              <class name="title-2"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">Live preview</property>
+                            <style>
+                              <class name="caption"/>
+                              <class name="dim-label"/>
+                            </style>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+
+                    <!-- Preview thumbnail -->
+                    <child>
+                      <object class="GtkBox" id="preview_box">
+                        <property name="orientation">vertical</property>
+                        <property name="height-request">200</property>
+                        <property name="hexpand">True</property>
+                        <property name="overflow">hidden</property>
+                        <style>
+                          <class name="card"/>
+                        </style>
+                      </object>
+                    </child>
+
+                    <!-- Variant group (hidden for single-variant themes) -->
+                    <child>
+                      <object class="AdwPreferencesGroup" id="variant_group">
+                        <child>
+                          <object class="AdwComboRow" id="variant_row">
+                            <property name="title" translatable="yes">Variant</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+
+                    <!-- Appearance settings -->
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Appearance</property>
+                        <child>
+                          <object class="AdwComboRow" id="accent_row">
+                            <property name="title" translatable="yes">Accent color</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSwitchRow" id="dark_switch_row">
+                            <property name="title" translatable="yes">Dark style</property>
+                            <property name="subtitle" translatable="yes">Use the dark variant of this theme</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSwitchRow" id="hc_switch_row">
+                            <property name="title" translatable="yes">High contrast</property>
+                            <property name="subtitle" translatable="yes">Increase borders and text contrast</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+
+                  </object>
+                </child>
+              </object>
+            </child>
+
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+        <attribute name="action">app.shortcuts</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_About Theme Customizer</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

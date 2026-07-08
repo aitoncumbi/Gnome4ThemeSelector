@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="gnome4themeselector">
+	<schema id="org.aitonc.gnome4themeselector" path="/org/aitonc/gnome4themeselector/">
+		<key name="selected-theme" type="s">
+			<default>''</default>
+			<summary>Selected GTK theme</summary>
+			<description>The name of the GTK theme last selected by the user</description>
+		</key>
+	</schema>
+</schemalist>
