@@ -56,7 +56,10 @@
       "Bash(DISPLAY=:0 xwininfo -root -children)",
       "Bash(journalctl --user --no-pager -n 15 --since \"1 min ago\")",
       "Bash(DISPLAY=:0 xwd -root -silent -out /tmp/xshot.xwd)",
-      "Bash(convert /tmp/xshot.xwd /tmp/xshot.png)"
+      "Bash(convert /tmp/xshot.xwd /tmp/xshot.png)",
+      "Bash(disown)",
+      "Bash(wmctrl -l)",
+      "Bash(DISPLAY=:0 import -window root /tmp/g4ts-root.png)"
     ]
   }
 }
